@@ -6,6 +6,7 @@ import io.kk.bandhub.eventservice.dto.OfferDTO;
 import io.kk.bandhub.eventservice.dto.VenueDTO;
 import io.kk.bandhub.eventservice.exception.RegistrationException;
 import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -30,7 +31,7 @@ public interface VenueServiceClient {
 
     @GetMapping(value = "/offer/internal/venue/{id}")
     @CircuitBreaker(name = "CircuitBreakerService", fallbackMethod = "fallbackGetOffers")
-    List<OfferDTO> getOffersByVenueAndDate(@PathVariable Integer id, @RequestParam LocalDate date);
+    List<OfferDTO> getOffersByVenueAndDate(@PathVariable Integer id, @RequestParam @DateTimeFormat(pattern = "dd.MM.yyyy") LocalDate date);
 
     default BookingEventDataDTO fallbackGetData(Integer id, Throwable throwable) {
         if (throwable instanceof feign.FeignException.ServiceUnavailable) {

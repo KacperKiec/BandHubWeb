@@ -21,7 +21,7 @@ export class BandsComponent implements OnInit {
   genres: string[] = [];
 
   placeholderText = 'Nazwa';
-  bandsToDisplay: SearchDisplayItem[];
+  bandsToDisplay: SearchDisplayItem[] = [];
   searchingParams: {name: string, value: string}[]= [];
   preparedParams: {name: string, value: string[]}[]=[];
   filters: {label: string, type: string, options?: string[]}[] = [];
@@ -45,7 +45,7 @@ export class BandsComponent implements OnInit {
   ];
 
   constructor(private router: Router, private bandApiService: BandApiService, private musicAttributesApiService: MusicAttributesApiService) {
-    this.bandsToDisplay = this.sampleBands.map(this.mapBandToDisplayItem);
+    // this.bandsToDisplay = this.sampleBands.map(this.mapBandToDisplayItem);
   }
 
   ngOnInit() {

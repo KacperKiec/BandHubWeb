@@ -39,28 +39,31 @@ export class MusicianDetailsComponent implements OnInit{
       }
     });
 
-    this.musicianApiService.getMusicianBands(id).subscribe(bands => {
-      if (bands) {
-        this.musicianBands = bands;
-      }
-    });
-
     const rawId = localStorage.getItem('userId');
     if (rawId) {
       this.userId = JSON.parse(rawId);
     }
 
-    if (this.userId) {
-      this.musicianApiService.getMusicianBands(this.userId).subscribe(bands => {
-        if (bands) {
-          bands.forEach(band => {
-            if (band.founderId === this.userId && !this.musicianBands.find(musicianBand => musicianBand.id === band.id)) {
-              this.bandsToInvite.push(band);
+    this.musicianApiService.getMusicianBands(id).subscribe(bands => {
+      if (bands) {
+        this.musicianBands = bands;
+
+        if (this.userId) {
+          this.musicianApiService.getMusicianBands(this.userId).subscribe(bands => {
+            if (bands) {
+              bands.forEach(band => {
+                console.log(band.name);
+                console.log(band.id);
+                console.log(this.musicianBands);
+                if (band.founderId === this.userId && !this.musicianBands.find(musicianBand => musicianBand.id === band.id)) {
+                  this.bandsToInvite.push(band);
+                }
+              })
             }
-          })
+          });
         }
-      });
-    }
+      }
+    });
   }
 
   @HostListener('document:click', ['$event'])

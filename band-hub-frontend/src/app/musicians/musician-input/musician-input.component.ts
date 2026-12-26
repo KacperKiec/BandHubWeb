@@ -122,7 +122,7 @@ export class MusicianInputComponent implements OnInit, OnChanges {
   getSelectedInstrumentText(): string {
     return this.musician.instruments.length
       ? this.musician.instruments.map(i => i.name).join(', ')
-      : 'Wybierz gatunki...';
+      : 'Wybierz instrumenty...';
   }
 
   isGenreSelected(genre: Genre): boolean {

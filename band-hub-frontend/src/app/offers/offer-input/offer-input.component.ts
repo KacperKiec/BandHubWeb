@@ -40,7 +40,7 @@ export class OfferInputComponent implements OnInit, OnChanges {
     [OfferStatus.ACTIVE]: 'Aktywna',
     [OfferStatus.CLAIMED]: 'Zajęta',
     [OfferStatus.CANCELED]: 'Anulowana',
-    [OfferStatus.ENDED]: 'Zakoczona'
+    [OfferStatus.ENDED]: 'Zakończona'
   };
 
   constructor(private cdr: ChangeDetectorRef) {
