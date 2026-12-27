@@ -4,6 +4,10 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install parse5@6.0.1 --save-exact
 COPY . .
+
+ARG GEOAPIFY_API_KEY
+
+RUN sed -i "s|geoapifyApiKey: ''|geoapifyApiKey: '${GEOAPIFY_API_KEY}'|" src/environments/environment.ts
 RUN npm run build -- --configuration production --project band-hub-frontend
 
 FROM nginx:alpine

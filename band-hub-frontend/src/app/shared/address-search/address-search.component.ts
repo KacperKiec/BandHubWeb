@@ -13,6 +13,7 @@ import {HttpClient} from '@angular/common/http';
 import {FormsModule} from '@angular/forms';
 import {NgClass, NgForOf, NgIf} from '@angular/common';
 import {Address} from '../../core/models/location.model';
+import {environment} from '../../../environments/environment';
 
 @Component({
   selector: 'app-address-search',
@@ -39,6 +40,7 @@ export class AddressSearchComponent implements OnInit, OnDestroy, OnChanges {
     longitude: 0
   };
   placeholderValue = 'Miasto';
+  apiKey: string = environment.geoapifyApiKey;
 
   @Input() customClass = '';
   @Input() placeholderInput = '';
@@ -96,8 +98,7 @@ export class AddressSearchComponent implements OnInit, OnDestroy, OnChanges {
   onSearch() {
     if (this.searchTerm.length < 3) return;
 
-    const apiKey = '51f135d1ff8946c19460f696588a73e6';
-    const url = `https://api.geoapify.com/v1/geocode/autocomplete?text=${encodeURIComponent(this.searchTerm)}&limit=10&lang=pl&apiKey=${apiKey}&layers=address,locality,street&filter=countrycode:pl`;
+    const url = `https://api.geoapify.com/v1/geocode/autocomplete?text=${encodeURIComponent(this.searchTerm)}&limit=10&lang=pl&apiKey=${this.apiKey}&layers=address,locality,street&filter=countrycode:pl`;
 
     this.http.get<any>(url).subscribe(res => {
       this.suggestions = res.features
